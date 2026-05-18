@@ -22,7 +22,7 @@ async function publishEvent(topic, event) {
   catch (e) { console.warn('Kafka error:', e.message); }
 }
 
-// Helpers
+
 const dbRun = (sql, p) => new Promise((r, j) => db.run(sql, p, function(e) { e ? j(e) : r(this); }));
 const dbGet = (sql, p) => new Promise((r, j) => db.get(sql, p, (e, row) => e ? j(e) : r(row)));
 const dbAll = (sql, p) => new Promise((r, j) => db.all(sql, p, (e, rows) => e ? j(e) : r(rows)));

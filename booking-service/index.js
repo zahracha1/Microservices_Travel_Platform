@@ -12,7 +12,7 @@ const pkgDef     = loader.loadSync(PROTO_PATH, {
 const bookingProto = grpc.loadPackageDefinition(pkgDef).booking;
 const dbPromise    = require('./db');
 
-// ── Kafka ─────────────────────────────────────────────────────────────────────
+
 const kafka    = new Kafka({ clientId: 'booking-service',brokers: [(process.env.KAFKA_BROKER || 'localhost:9092')]});
 const producer = kafka.producer();
 const consumer = kafka.consumer({ groupId: 'booking-group' });
@@ -53,7 +53,7 @@ async function publishEvent(event) {
   } catch (e) { console.warn('Kafka publish error:', e.message); }
 }
 
-// ── gRPC service ──────────────────────────────────────────────────────────────
+
 const bookingService = {
   createBooking: async (call, callback) => {
     const { user_id, flight_id, passengers } = call.request;
@@ -65,7 +65,7 @@ const bookingService = {
         flight_id,
         passengers:  Number(passengers),
         status:      'CONFIRMED',
-        total_price: 0,          // la gateway calculera selon le vol
+        total_price: 0,        
         created_at:  new Date().toISOString()
       };
       await bookings.insert(booking);

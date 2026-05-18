@@ -14,14 +14,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ════════════════════════════════════════════════════════
-//  REST ROUTES
-// ════════════════════════════════════════════════════════
 
-// ── Health check
 app.get('/', (req, res) => res.json({ status: 'Travel Platform API Gateway', version: '1.0' }));
 
-// ── Users REST
 app.get   ('/api/users',     async (req, res) => {
   try { const r = await call(userClient, 'getAllUsers', {}); res.json(r.users); }
   catch (e) { res.status(500).json({ error: e.message }); }
@@ -43,7 +38,7 @@ app.delete('/api/users/:id', async (req, res) => {
   catch (e) { res.status(404).json({ error: e.message }); }
 });
 
-// ── Flights REST
+
 app.get   ('/api/flights',        async (req, res) => {
   try {
     const r = await call(flightClient, 'searchFlights', {
@@ -70,7 +65,7 @@ app.delete('/api/flights/:id',    async (req, res) => {
   catch (e) { res.status(404).json({ error: e.message }); }
 });
 
-// ── Bookings REST
+
 app.get   ('/api/bookings/:id',         async (req, res) => {
   try { res.json(await call(bookingClient, 'getBooking', { id: req.params.id })); }
   catch (e) { res.status(404).json({ error: e.message }); }
@@ -90,9 +85,7 @@ app.patch ('/api/bookings/:id/cancel',  async (req, res) => {
   catch (e) { res.status(404).json({ error: e.message }); }
 });
 
-// ════════════════════════════════════════════════════════
-//  GRAPHQL
-// ════════════════════════════════════════════════════════
+
 async function startServer() {
   const typeDefs = fs.readFileSync(path.join(__dirname, 'schema.gql'), 'utf8');
   const schema   = makeExecutableSchema({ typeDefs, resolvers });

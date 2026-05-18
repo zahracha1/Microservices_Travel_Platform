@@ -5,14 +5,14 @@ const loader = require('@grpc/proto-loader');
 const db     = require('./database');
 const { Kafka } = require('kafkajs');
 
-// ── gRPC setup
+
 const PROTO_PATH = path.join(__dirname, 'proto/user.proto');
 const pkgDef     = loader.loadSync(PROTO_PATH, {
   keepCase: true, longs: String, enums: String, defaults: true, oneofs: true
 });
 const userProto = grpc.loadPackageDefinition(pkgDef).user;
 
-// ── Kafka producer 
+
 const kafka = new Kafka({ clientId: 'user-service', brokers: [(process.env.KAFKA_BROKER || 'localhost:9092')] });
 const producer = kafka.producer();
 producer.connect().then(() => console.log('[UserService] Kafka producer connected'))
@@ -27,7 +27,7 @@ async function publishEvent(topic, event) {
   } catch (e) { console.warn('Kafka publish error:', e.message); }
 }
 
-// ── Helpers 
+
 const dbRun = (sql, params) => new Promise((res, rej) =>
   db.run(sql, params, function(err) { err ? rej(err) : res(this); })
 );
@@ -38,7 +38,6 @@ const dbAll = (sql, params) => new Promise((res, rej) =>
   db.all(sql, params, (err, rows) => err ? rej(err) : res(rows))
 );
 
-// ── Service implementation
 const userService = {
   createUser: async (call, callback) => {
     const { name, email, password, phone } = call.request;
@@ -103,7 +102,6 @@ const userService = {
   }
 };
 
-// ── Start server 
 const server = new grpc.Server();
 server.addService(userProto.UserService.service, userService);
 server.bindAsync('0.0.0.0:50051', grpc.ServerCredentials.createInsecure(), (err, port) => {
