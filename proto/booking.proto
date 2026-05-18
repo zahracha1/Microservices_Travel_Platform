@@ -1,0 +1,31 @@
+syntax = "proto3";
+package booking;
+
+service BookingService {
+  rpc CreateBooking  (CreateBookingRequest)  returns (BookingResponse);
+  rpc GetBooking     (GetBookingRequest)     returns (BookingResponse);
+  rpc GetUserBookings(GetUserBookingsRequest) returns (BookingsListResponse);
+  rpc CancelBooking  (CancelBookingRequest)  returns (BookingResponse);
+}
+
+message CreateBookingRequest {
+  string user_id    = 1;
+  string flight_id  = 2;
+  int32  passengers = 3;
+}
+
+message GetBookingRequest      { string id = 1; }
+message GetUserBookingsRequest { string user_id = 1; }
+message CancelBookingRequest   { string id = 1; }
+
+message BookingResponse {
+  string id          = 1;
+  string user_id     = 2;
+  string flight_id   = 3;
+  int32  passengers  = 4;
+  string status      = 5;
+  float  total_price = 6;
+  string created_at  = 7;
+}
+
+message BookingsListResponse { repeated BookingResponse bookings = 1; }

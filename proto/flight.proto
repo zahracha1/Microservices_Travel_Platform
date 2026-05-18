@@ -1,0 +1,53 @@
+syntax = "proto3";
+package flight;
+
+service FlightService {
+  rpc CreateFlight  (CreateFlightRequest)  returns (FlightResponse);
+  rpc GetFlight     (GetFlightRequest)     returns (FlightResponse);
+  rpc SearchFlights (SearchFlightsRequest) returns (FlightsListResponse);
+  rpc UpdateFlight  (UpdateFlightRequest)  returns (FlightResponse);
+  rpc DeleteFlight  (DeleteFlightRequest)  returns (DeleteResponse);
+}
+
+message CreateFlightRequest {
+  string flight_number = 1;
+  string origin        = 2;
+  string destination   = 3;
+  string departure_time = 4;
+  string arrival_time  = 5;
+  float  price         = 6;
+  int32  seats_available = 7;
+}
+
+message UpdateFlightRequest {
+  string id            = 1;
+  string flight_number = 2;
+  string origin        = 3;
+  string destination   = 4;
+  string departure_time = 5;
+  string arrival_time  = 6;
+  float  price         = 7;
+  int32  seats_available = 8;
+}
+
+message GetFlightRequest    { string id = 1; }
+message DeleteFlightRequest { string id = 1; }
+
+message SearchFlightsRequest {
+  string origin      = 1;
+  string destination = 2;
+}
+
+message FlightResponse {
+  string id            = 1;
+  string flight_number = 2;
+  string origin        = 3;
+  string destination   = 4;
+  string departure_time = 5;
+  string arrival_time  = 6;
+  float  price         = 7;
+  int32  seats_available = 8;
+}
+
+message FlightsListResponse { repeated FlightResponse flights = 1; }
+message DeleteResponse      { bool success = 1; string message = 2; }

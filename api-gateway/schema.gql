@@ -1,0 +1,66 @@
+type User {
+  id: Int!
+  name: String!
+  email: String!
+  phone: String
+  created_at: String
+}
+
+type Flight {
+  id: String!
+  flight_number: String!
+  origin: String!
+  destination: String!
+  departure_time: String!
+  arrival_time: String!
+  price: Float!
+  seats_available: Int!
+}
+
+type Booking {
+  id: String!
+  user_id: String!
+  flight_id: String!
+  passengers: Int!
+  status: String!
+  total_price: Float!
+  created_at: String!
+}
+
+type DeleteResult  { success: Boolean!, message: String }
+
+type Query {
+  # Users
+  user(id: Int!): User
+  users: [User!]!
+  # Flights
+  flight(id: String!): Flight
+  searchFlights(origin: String, destination: String): [Flight!]!
+  # Bookings
+  booking(id: String!): Booking
+  userBookings(userId: String!): [Booking!]!
+}
+
+type Mutation {
+  # Users
+  createUser(name: String!, email: String!, password: String!, phone: String): User
+  updateUser(id: Int!, name: String!, email: String!, phone: String): User
+  deleteUser(id: Int!): DeleteResult
+
+  # Flights
+  createFlight(
+    flight_number: String!, origin: String!, destination: String!,
+    departure_time: String!, arrival_time: String!,
+    price: Float!, seats_available: Int!
+  ): Flight
+  updateFlight(
+    id: String!, flight_number: String, origin: String, destination: String,
+    departure_time: String, arrival_time: String,
+    price: Float, seats_available: Int
+  ): Flight
+  deleteFlight(id: String!): DeleteResult
+
+  # Bookings
+  createBooking(user_id: String!, flight_id: String!, passengers: Int!): Booking
+  cancelBooking(id: String!): Booking
+}
